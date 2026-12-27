@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q-rem quantum computing</title>
+<meta name="claude:search" content="Website for Q-rem and a beginner's guide to quantum computers. Visitors learn superposition, interference and entanglement with sliders, build a two-qubit circuit, and read about hardware, gates, algorithms, errors, security, history and a glossary, then Q-rem's planned products and roadmap. Dark cinematic page with a rotating 3D gold quantum computer.">
+<meta name="description" content="Learn quantum computing from zero with interactive lessons, a circuit simulator and a full guide, and see what Q-rem plans to build.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07090b;--ink:#f4f5f3;--soft:#b4bbbd;--accent:#ff6a4d;--line:#2a3033}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sora,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(64px,9vw,130px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.light{--ink:#101416;--soft:#4b5559;--line:#bcc4c5;background:#e8ebea;color:var(--ink)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.025em}
+h2{font-size:clamp(30px,4vw,50px);line-height:1.08;letter-spacing:-.02em;margin-bottom:18px}
+h3{font-size:22px;line-height:1.3}
+p{max-width:64ch}
+.soft{color:var(--soft)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+canvas{display:block}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:4px max(5vw,18px)}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.logo{font-size:22px;font-weight:700;text-decoration:none;line-height:48px;flex:none}
+nav{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+nav a{text-decoration:none;font-size:14px;line-height:44px;flex:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;height:calc(100svh - 56px);min-height:600px;max-height:980px;overflow:hidden;background:radial-gradient(circle at 70% 45%,#1d2b30,#07090b 62%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.copy{position:relative;height:100%;padding:0 max(5vw,18px);display:flex;align-items:center;pointer-events:none}
+.copy .in{width:100%}
+.copy .in>*{max-width:560px}
+.copy p{font-size:18px;color:#d3d8d8;margin:22px 0 30px}
+.copy a{pointer-events:auto}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;padding:13px 24px;border-radius:99px}
+.btn:hover{background:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px)}
+.shot{position:relative;overflow:hidden;background:#12181b}
+.shot canvas{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s,transform 1.2s}
+.shot canvas.on{opacity:1}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:48px 24px;margin-top:44px}
+.products .shot{aspect-ratio:16/10;border-radius:10px;margin-bottom:20px}
+article:hover canvas{transform:scale(1.04)}
+article h3 small{font-size:14px;font-weight:400;color:var(--soft);margin-left:10px}
+article p{margin:8px 0;color:var(--soft)}
+article ul{list-style:none;margin:0;padding:0;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 20px}
+.device .shot{height:min(80vh,760px)}
+.device .words{padding:44px max(5vw,18px) clamp(64px,8vw,110px)}
+.note{font-size:13px;color:var(--soft)}
+.device .note{padding:10px max(5vw,18px) 0}
+.gates{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+button{font:600 15px Sora,"Segoe UI",sans-serif;min-height:46px;padding:0 17px;border:1px solid #101416;border-radius:99px;background:none;color:#101416;cursor:pointer}
+button:hover,#reset{background:#101416;color:#fff}
+.panel{background:#0c1013;color:#f4f5f3;border-radius:14px;padding:clamp(18px,3vw,34px)}
+#wire{display:block;width:100%;margin:12px 0 24px}
+.bar{display:grid;grid-template-columns:36px 1fr 54px;gap:12px;align-items:center;margin:12px 0}
+.bar div{height:26px;background:#20272b;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar b:last-child{text-align:right}
+.founder{--ink:#101416;--soft:#101416;--line:#10141666;background:#ff6a4d;color:var(--ink)}
+.founder h2{font-size:clamp(44px,8vw,104px);line-height:.98;margin:10px 0 0}
+.founder dl{grid-template-columns:1fr 1fr;margin-top:32px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.steps div{border-top:2px solid var(--ink);padding-top:18px}
+.steps p{margin-top:8px;color:var(--soft)}
+ul{padding-left:20px}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0}
+details p{color:var(--soft);padding-bottom:14px}
+footer{padding:28px max(5vw,18px);font-size:14px;color:var(--soft)}
+footer .in{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:800px){.two,.products{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr}.hero{height:920px;max-height:none}.copy{align-items:flex-start;padding-top:36px;background:linear-gradient(var(--bg) 40%,#07090b00 54%)}.copy .in{margin:0 auto}.device .shot{height:460px}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+#basics button{border-color:var(--ink);color:var(--ink)}
+#basics button:hover{background:var(--ink);color:var(--bg)}
+#basics svg{display:block;width:100%;height:auto}
+#basics h3{font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-bottom:12px}
+#basics input{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+#basics label{display:block;margin-top:20px;font-weight:600}
+.lesson{align-items:center;margin-top:clamp(36px,5vw,64px)}
+.lesson .globe{max-width:480px;width:100%;margin:auto}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:18px 0 12px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#e3b06f}
+.dots i.k{background:var(--accent)}
+.pair{margin-top:clamp(56px,8vw,110px)}
+.pair svg{margin-bottom:24px}
+.pair output{display:block;margin:14px 0;font-weight:600}
+.use{margin-top:clamp(56px,8vw,110px)}
+h3.gap{font-size:clamp(24px,2.6vw,32px);margin:clamp(56px,7vw,96px) 0 14px}
+h4{margin:0;font-size:17px;line-height:1.4}
+.flow{margin:24px 0 0;padding-left:24px}.flow li{padding:7px 0 7px 6px}.flow li::marker{color:var(--accent);font-weight:700}
+.stage{position:relative}.stage canvas{position:absolute;inset:0;width:100%;height:100%}.stage svg{position:relative}
+.fridge{position:relative;align-self:center;width:100%;max-width:600px;margin:auto}
+.fridge canvas{width:100%;height:auto}
+.fridge div{position:absolute;right:0;display:flex;align-items:center;gap:10px;transform:translateY(-50%)}
+.fridge hr{border:0;border-top:1px solid #8a9599;margin:0}
+.fridge div p{flex:none;width:122px;font-size:13px;line-height:1.3;color:var(--soft)}
+.fridge b{display:block;color:var(--ink);font-size:15px}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px;margin:32px 0 24px}
+.kinds .shot{aspect-ratio:16/10;border-radius:10px;margin-bottom:16px}
+.kinds p{font-size:15px}.kinds p b{color:var(--ink)}
+.rows{margin-top:24px}
+.rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px 28px;border-top:1px solid var(--line);padding:16px 0}
+.rows.one>div{grid-template-columns:minmax(0,1fr)}
+.rows p{color:var(--soft)}.rows p b{color:var(--ink)}
+.slim>div{padding:10px 0}
+pre{overflow-x:auto;background:#0c1013;color:#f4f5f3;border-radius:12px;padding:22px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:14px 0}
+#copy{margin-top:18px}
+.patches{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end}
+.patches svg{display:block;width:100%;margin-bottom:12px}
+.err{height:14px;margin-top:8px;background:#20272b;border-radius:4px;overflow:hidden}.err i{display:block;height:100%;background:var(--accent)}
+#errors .note{margin-top:16px}
+.time{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:36px 24px}
+.time li{border-top:3px solid var(--accent);padding-top:12px}.time b{font-size:28px}.time p{color:var(--soft);font-size:15px}
+dl{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 32px}
+dt{font-weight:700}dd{margin:4px 0 0;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:4px 26px;max-width:none}.links a{line-height:44px}
+@media(max-width:900px){.time,dl{grid-template-columns:1fr 1fr}.kinds{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){dl,.kinds,.rows>div{grid-template-columns:minmax(0,1fr)}}
+#machines h3+p,#programs h3+p,#errors h3+p{margin-top:12px}
+</style>
+</head>
+<body id="top">
+<header><div class="in"><a class="logo" href="#top">Q-rem</a>
+<nav aria-label="Main"><a href="#basics">Basics</a><a href="#demo">Try it</a><a href="#machines">Machines</a><a href="#programs">Programs</a><a href="#errors">Errors</a><a href="#history">History</a><a href="#glossary">Glossary</a><a href="#software">Q-rem plans</a><a href="#about">About</a><a href="#roadmap">Roadmap</a><a href="#founder">Founder</a><a href="#faq">FAQ</a></nav></div></header>
+<main>
+<section class="hero"><canvas id="hero" role="img" aria-label="Rotating 3D render of a gold quantum computer cooling system"></canvas>
+<div class="copy"><div class="in"><h1>Q-rem builds for the quantum era</h1>
+<p>We plan to bring circuit simulation, machine control, quantum memory and quantum-safe security together, alongside a hardware device of our own.</p>
+<a class="btn" href="#basics">Learn it from zero</a></div></div></section>
+
+<section class="band light" id="demo"><div class="in two"><div><h2>Now build a circuit</h2><p class="soft">Add gates and watch the measurement chances change. This teaching demo runs in your browser on ordinary hardware. It opens with an entangled pair: both qubits always give the same result.</p>
+<p style="margin-top:16px"><b>See interference:</b> press Reset, then H on A twice. The first press gives an even split. The second brings back 00 with certainty.</p>
+<div class="gates" id="gates"></div><button id="undo">Undo</button> <button id="reset">Reset</button></div>
+<div class="panel"><h3>Your circuit</h3><svg id="wire" viewBox="0 0 560 150" role="img" aria-label="Circuit diagram"></svg><h3>Chance of each result</h3><div id="bars" aria-live="polite"></div></div></div></section>
+
+<section class="band" id="software"><div class="in"><h2>Q-rem software</h2><p class="soft">Four planned products. The features below describe what we intend to build.</p><div class="products" id="items"></div></div></section>
+
+<section class="device" id="device"><div class="shot"><canvas data-s="2" data-w="1600" data-h="800" role="img" aria-label="Concept render of a cylindrical quantum device beside a control cabinet"></canvas></div>
+<p class="note">Concept image. The device's design and specifications have not been announced.</p>
+<div class="words"><div class="in two"><div><h2>Q-rem device</h2><p class="soft">We also plan to develop a hardware device that works with Q-rem software.</p></div>
+<div><details open><summary>Isolation</summary><p>Heat, vibration and stray signals disturb qubits, so they must be shielded.</p></details><details open><summary>Precise control</summary><p>Operations on qubits depend on accurately timed signals.</p></details><details open><summary>Reliable readout</summary><p>Measurement results must be read and passed to ordinary computers.</p></details></div></div></div></section>
+
+<section class="band light" id="about"><div class="in two"><h2>One company for the whole quantum stack</h2>
+<div><p>Using quantum computers takes many layers: tools to design programs, software to run hardware, ways to hold quantum states, and security ready for what comes next. Q-rem's vision is to work across all of them.</p></div></div></section>
+
+<section class="band" id="roadmap"><div class="in"><h2>Roadmap</h2><p class="soft">Our planned order of work. Dates will be announced later.</p>
+<div class="steps"><div><h3>Simulator</h3><p>Build and test circuits on an ordinary computer.</p></div><div><h3>Security</h3><p>Help teams move to quantum-safe encryption.</p></div><div><h3>Control and memory</h3><p>Develop software for operating machines and managing stored states.</p></div><div><h3>Device</h3><p>Prototype hardware that works with the software.</p></div></div></div></section>
+
+<section class="band founder" id="founder"><div class="in"><p><b>Founder of Q-rem</b></p><h2>Mohammad Adan</h2>
+<div class="two" style="margin-top:44px"><div><p style="font-size:20px">Adan is a first-year B.Tech student in Computer Science, specialising in AI and machine learning. <span style="white-space:nowrap">Q-rem</span>, based in Bangalore, is working toward building quantum computers, starting with simulators and open learning tools.</p></div>
+<div><dl style="margin-top:0"><div><dt>Studies</dt><dd>B.Tech CSE (AI/ML), first year</dd></div><div><dt>University</dt><dd>Yenepoya University, Bangalore</dd></div><div><dt>Leads</dt><dd>Software, AI and the company's direction</dd></div><div><dt>Looking for</dt><dd>Collaborators in physics and electronics</dd></div></dl></div></div></div></section>
+
+<section class="band light" id="audience"><div class="in two"><h2>Who it is for</h2><div><ul style="margin:0"><li>Students learning how quantum circuits work</li><li>Researchers testing ideas before using real hardware</li><li>Developers building quantum programs</li><li>Organisations preparing for quantum-safe security</li></ul></div></div></section>
+
+<section class="band" id="faq"><div class="in"><h2>Questions</h2>
+<details open><summary>Do I need a quantum computer to use this website?</summary><p>No. The website and its demo run in a normal browser on a phone or computer.</p></details>
+<details><summary>Are Q-rem products available now?</summary><p>Not yet. The products on this page are planned, and availability will be announced here.</p></details>
+<details><summary>Will quantum computers replace ordinary computers?</summary><p>That is not expected. They suit particular problems, such as simulating molecules, and work alongside ordinary computers.</p></details>
+<details><summary>What does quantum-safe mean?</summary><p>It describes encryption designed to resist known attacks from both ordinary and future quantum computers. It runs on ordinary computers.</p></details></div></section>
+
+</main>
+<footer><div class="in"><span>© 2026 Q-rem. Images are computer-generated illustrations.</span><a href="#top">Back to top</a></div></footer>
+
+<script>{
+const $=id=>document.getElementById(id);
+// Product text: edit here. Last values pick the 3D scene and camera view.
+const items=[
+["Quantum simulator","Design a quantum circuit and test it on an ordinary computer before using real hardware.",["Visual circuit builder","Measurement charts","Step-by-step state view"],1,"top","quantum chip"],
+["Control software","One place to operate a quantum computer, from queued jobs to calibration.",["Job scheduling","Calibration tracking","Hardware health view"],0,"close","gold plates and signal cables"],
+["Quantum memory","Tools for holding quantum states and tracking how long they stay usable.",["Storage time tracking","Error monitoring","Support for error correction"],1,"low","chip edge and wire bonds"],
+["Quantum-safe security","Help protect data against future quantum attacks using published post-quantum standards.",["Encryption inventory","Migration planning","Post-quantum key exchange"],3,"","metal lattice"]];
+$('items').innerHTML=items.map(([n,d,f,s,v,l])=>`<article><div class="shot"><canvas data-s="${s}" data-v="${v}" data-w="1120" data-h="700" role="img" aria-label="Render of a ${l}"></canvas></div><h3>${n}<small>Planned</small></h3><p>${d}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+// Two-qubit simulator; states 00,01,10,11, first digit = qubit A. All gates used are real-valued.
+const r=Math.SQRT1_2,H=[[r,r],[r,-r]],X=[[0,1],[1,0]],Z=[[1,0],[0,-1]];
+const one=(s,m,b)=>s.map((_,i)=>{const lo=i&~b,hi=i|b,k=i&b?1:0;return m[k][0]*s[lo]+m[k][1]*s[hi]});
+const G={"H on A":s=>one(s,H,2),"H on B":s=>one(s,H,1),"X on A":s=>one(s,X,2),"X on B":s=>one(s,X,1),"Z on A":s=>one(s,Z,2),"Z on B":s=>one(s,Z,1),"CNOT A to B":s=>[s[0],s[1],s[3],s[2]]};
+let ops=["H on A","CNOT A to B"];
+const draw=()=>{const s=ops.reduce((a,o)=>G[o](a),[1,0,0,0]);
+$('bars').innerHTML=s.map((a,i)=>{const p=Math.round(a*a*100);return `<div class="bar"><b>${i>>1}${i&1}</b><div><i style="width:${p}%"></i></div><b>${p}%</b></div>`}).join('');
+$('wire').innerHTML='<g stroke="#77858b" stroke-width="2"><path d="M34 40H556M34 110H556"/></g><g fill="#f4f5f3" font-size="20" font-weight="600"><text x="4" y="47">A</text><text x="4" y="117">B</text></g>'+ops.map((o,i)=>{const x=66+i*53;return o[0]=='C'?`<g stroke="#ff6a4d" stroke-width="3" fill="none"><path d="M${x} 40V125M${x-15} 110H${x+15}"/><circle cx="${x}" cy="110" r="15"/><circle cx="${x}" cy="40" r="6" fill="#ff6a4d"/></g>`:`<rect x="${x-20}" y="${o.endsWith('A')?20:90}" width="40" height="40" rx="5" fill="#f4f5f3"/><text x="${x}" y="${o.endsWith('A')?47:117}" text-anchor="middle" font-size="20" font-weight="700" fill="#0c1013">${o[0]}</text>`}).join('')};
+$('gates').innerHTML=Object.keys(G).map(g=>`<button data-g="${g}">${g}</button>`).join('');
+$('gates').onclick=e=>{const g=e.target.dataset.g;if(g&&ops.length<10){ops.push(g);draw()}};
+$('undo').onclick=()=>{ops.pop();draw()};
+$('reset').onclick=()=>{ops=[];draw()};
+draw();
+window.qdemo={get:()=>ops,set:o=>{ops=o;draw()}}; // used by learn.js to keep the circuit across updates
+
+// 3D: ray-marched scenes, no libraries. S: 0 cryostat, 1 chip, 2 device, 3 lattice
+const maps=[`
+float map(vec3 p){
+ p.xz=mat2(rot.x,-rot.y,rot.y,rot.x)*p.xz;
+ float i=clamp(floor((2.-p.y)/.85+.5),0.,4.),y=p.y-2.+i*.85,R=1.5-i*.24,l=length(p.xz),a=atan(p.z,p.x);
+ float d=cyl(l,y,R,.04)-.012;M=1.;
+ d=min(d,cyl(length(pol(a,l,32.)-vec2(R-.08,0.)),y,.026,.085));
+ float f=(2.-p.y)/.85,s=clamp(floor(f),0.,3.),Q=1.26-s*.24,cut=abs(p.y-.3)-1.7;f-=s;
+ float e=max(length(pol(a,l,6.)-vec2(Q-.17,0.))-.036,cut);
+ e=min(e,cyl(l,p.y-3.4,.3,1.4));
+ e=min(e,max(length(pol(a+.2,l,9.)-vec2(Q*.27,0.))-.022,cut));
+ if(e<d){d=e;M=2.;}
+ float w=.075*sin(f*6.283);
+ e=max(length(pol(a,l,22.)-vec2(Q*.58+w,0.))-.017-.02*smoothstep(.13,.1,abs(f-.5)),cut);
+ if(e<d){d=e;M=3.;}
+ e=min(cyl(l,p.y+1.98,.33,.34)-.02,cyl(l,p.y+1.6,.42,.03)-.01);
+ e=min(e,cyl(l,p.y+2.34,.37,.02)-.01);
+ if(e<d){d=e;M=3.;}
+ return d*.72;}`,`
+float map(vec3 p){
+ vec3 q=abs(p);if(q.z>q.x)q=q.zyx;
+ float d=box(p+vec3(0,.12,0),vec3(2.3,.1,2.3))-.02;M=5.;
+ float e=box(p-vec3(0,.05,0),vec3(1.,.06,1.))-.006;if(e<d){d=e;M=6.;}
+ float z=q.z-clamp(floor(q.z/.1+.5),0.,9.)*.1;
+ e=length(vec2(length(vec2(q.x-1.12,p.y-.03))-.19,z))-.009;if(e<d){d=e;M=1.;}
+ z=q.z-clamp(floor(q.z/.5+.5),0.,3.)*.5;
+ float c=length(vec2(q.x-1.85,z));
+ e=min(cyl(c,p.y-.12,.13,.16),cyl(c,p.y-.04,.18,.05))-.008;e=max(e,.05-c);if(e<d){d=e;M=1.;}
+ return d*.8;}`,`
+float map(vec3 p){
+ float l=length(p.xz),d=p.y+1.5;M=7.;
+ float e=cyl(l,p.y-.1,.86,1.42)-.08;e=max(e,-(cyl(l,p.y-.55,2.,.018))+min(0.,l-.88));
+ if(e<d){d=e;M=2.;}
+ e=cyl(l,p.y-.55,.905,.016);if(e<d){d=e;M=4.;}
+ e=cyl(l,p.y-1.72,.5,.16)-.03;if(e<d){d=e;M=1.;}
+ vec3 q=p-vec3(2.15,-.35,-.1);
+ e=box(q,vec3(.58,1.08,.6))-.05;
+ float g=abs(mod(q.y+.15,.3)-.15);e=max(e,-box(vec3(q.x,g,q.z-.66),vec3(.52,.012,.06)));
+ if(e<d){d=e;M=8.;}
+ e=box(q-vec3(-.3,.75,.65),vec3(.14,.014,.012));if(e<d){d=e;M=4.;}
+ e=length(vec2(length(vec2(p.x-1.2,max(p.y-1.65,0.)))-.58,p.z+.2))-.035;e=max(e,.5-p.y);if(e<d){d=e;M=3.;}
+ return d*.8;}`,`
+float map(vec3 p){
+ p=mod(p,1.)-.5;float d=length(p)-.17;M=1.;
+ float e=min(min(length(p.xy),length(p.yz)),length(p.xz))-.028;
+ if(e<d){d=e;M=2.;}return d*.9;}`];
+const frag=s=>`#version 300 es
+precision highp float;out vec4 o;uniform vec2 res,rot,off;uniform vec3 cam,tgt;uniform float foc;
+float M;
+float cyl(float l,float y,float r,float h){vec2 d=vec2(l-r,abs(y)-h);return min(max(d.x,d.y),0.)+length(max(d,0.));}
+float box(vec3 p,vec3 b){vec3 d=abs(p)-b;return min(max(d.x,max(d.y,d.z)),0.)+length(max(d,0.));}
+vec2 pol(float a,float l,float n){float k=6.2831853/n;a=mod(a+k*.5,k)-k*.5;return l*vec2(cos(a),sin(a));}
+${maps[s]}
+vec3 env(vec3 d){
+ vec3 c=mix(vec3(.02,.025,.03),vec3(.16,.19,.21),smoothstep(-.5,1.,d.y));
+ c+=vec3(1.,.9,.78)*3.2*smoothstep(.74,.92,dot(d,normalize(vec3(-.8,.45,.5))));
+ c+=vec3(.35,.75,.9)*2.2*smoothstep(.2,.06,abs(d.x-.78))*smoothstep(-.7,.3,d.y);
+ c+=vec3(1.,.95,.9)*1.6*smoothstep(.8,.95,d.y);
+ c+=vec3(1.,.5,.3)*.35*smoothstep(-.3,-.95,d.y);
+ return c;}
+vec3 nor(vec3 p){vec2 e=vec2(1,-1)*.0008;return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.55);}
+vec3 base(float m,vec3 p){
+ if(m<1.5)return vec3(1.,.7,.36);
+ if(m<2.5)return vec3(.68,.7,.73);
+ if(m<3.5)return vec3(.95,.52,.34);
+ if(m<5.5){vec2 q=abs(p.xz);if(q.y>q.x)q=q.yx;float t=step(1.12,q.x)*step(q.y,.96)*step(q.x,1.6)*step(.68,abs(fract(q.y/.1)-.5)*2.);return mix(vec3(1.,.7,.36),vec3(.03,.06,.06),1.-step(t,.5));}
+ if(m<6.5){if(p.y<.1)return vec3(.1,.12,.14);
+  vec2 u=p.xz,c=mod(u+.2,.4)-.2,b=abs(c);
+  float x=min(max(b.x-.105,b.y-.022),max(b.y-.105,b.x-.022));
+  float g=smoothstep(.016,.011,abs(x-.012));
+  float w=abs(abs(c.y)-.17+.02*sin(u.x*78.));g=max(g,smoothstep(.007,.003,w)*step(b.x,.15));
+  g=max(g,smoothstep(.007,.003,abs(b.x-.19)));
+  vec2 k=step(abs(u),vec2(.96));return mix(vec3(.38,.52,.66),vec3(.02,.03,.045),g*k.x*k.y);}
+ if(m<7.5)return vec3(.09,.1,.11);
+ return vec3(.2,.22,.24);}
+float march(vec3 a,vec3 d,int n,float far){float t=.01;for(int i=0;i<n;i++){float h=map(a+d*t);if(h<.0006*(1.+t))return t;t+=h;if(t>far)break;}return -1.;}
+void main(){
+ vec2 u=(gl_FragCoord.xy*2.-res)/res.y-off;
+ vec3 f=normalize(tgt-cam),s=normalize(cross(f,vec3(0,1,0))),v=cross(s,f),d=normalize(f*foc+s*u.x+v*u.y);
+ vec3 bg=mix(vec3(.004,.006,.008),vec3(.035,.06,.07),exp(-dot(u,u)*.55)),c=bg;
+ float t=march(cam,d,130,16.);
+ if(t>0.){
+  vec3 p=cam+d*t;map(p);float m=M;vec3 n=nor(p);
+  float ao=clamp(.25+map(p+n*.06)*6.+map(p+n*.22)*1.9,0.,1.);
+  vec3 F=base(m,p);
+  if(m>3.5&&m<4.5)c=vec3(.5,1.5,1.7);
+  else{
+   vec3 rn=normalize(n+(vec3(hash(floor(p.xy*170.)),hash(floor(p.yz*170.)),hash(floor(p.zx*170.)))-.5)*.022),q=reflect(d,rn),e=env(q);
+   if(m>6.5&&m<7.5)e*=.12;
+   float h=march(p+n*.006,q,44,5.);
+   if(h>0.){vec3 z=p+q*h;map(z);float k=M;vec3 zn=nor(z);e=k>3.5&&k<4.5?vec3(.5,1.5,1.7):base(k,z)*env(reflect(q,zn))*.6;}
+   float fr=pow(1.-max(dot(n,-d),0.),5.);
+   c=e*mix(F,vec3(1),fr*.7)*mix(ao,1.,.15);
+   c+=F*ao*(.05+.22*max(dot(n,normalize(vec3(-.7,.6,.5))),0.));
+  }
+  c=mix(c,bg,${s==3?'1.-exp(-t*t*.035)':s==2?'smoothstep(7.,14.,t)':'0.'});
+ }
+ c*=1.15;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
+ c=pow(clamp(c,0.,1.),vec3(.4545))+(hash(gl_FragCoord.xy)-.5)*.018;
+ o=vec4(c,1);}`;
+const setup=(cv,opt)=>{const gl=cv.getContext('webgl2',opt);if(!gl)return null;const P={};
+ const prog=s=>{if(P[s])return P[s];const p=gl.createProgram();
+  for(const [k,src] of [[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[gl.FRAGMENT_SHADER,frag(s)]]){const h=gl.createShader(k);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error('scene',s,gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+  gl.linkProgram(p);const L=n=>gl.getUniformLocation(p,n);return P[s]={p,res:L('res'),rot:L('rot'),off:L('off'),cam:L('cam'),tgt:L('tgt'),foc:L('foc')}};
+ return{gl,use(s,v){const q=prog(s);gl.useProgram(q.p);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(q.res,cv.width,cv.height);gl.uniform2f(q.rot,Math.cos(v.a||0),Math.sin(v.a||0));gl.uniform2f(q.off,...(v.off||[0,0]));gl.uniform3f(q.cam,...v.cam);gl.uniform3f(q.tgt,...v.tgt);gl.uniform1f(q.foc,v.foc)},draw(){gl.drawArrays(gl.TRIANGLES,0,3)}}};
+const raf=()=>new Promise(requestAnimationFrame);
+const views={"0close":{cam:[-2.2,1.1,3.6],tgt:[.1,.55,0],foc:2.3,a:.5},"1top":{cam:[1.5,3.1,2.3],tgt:[0,0,.05],foc:2.5},"1low":{cam:[2.5,.85,1.7],tgt:[.75,0,.1],foc:2.5},"2":{cam:[-1.6,.75,7.6],tgt:[.75,.05,0],foc:3.1},"3":{cam:[0,.08,0],tgt:[1.6,.75,3],foc:1.3}};
+
+// Hero: slow rotation, drag to turn, paused off screen, resolution adapts to the device
+const hero=$('hero'),R=setup(hero,{antialias:false});
+if(R){let a=.4,vis=true,q=.85,last=0,slow=0,n=0,drag=null;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const size=()=>{const k=Math.min(devicePixelRatio,1.5)*q;hero.width=Math.max(1,hero.clientWidth*k);hero.height=Math.max(1,hero.clientHeight*k)};
+ const paint=()=>{const w=hero.clientWidth,h=hero.clientHeight,m=w<=800;R.use(0,{cam:[0,1.15,8],tgt:[0,.05,0],foc:m?1.5:2.75,a,off:m?[0,-.48]:[w/h*.42,0]});R.draw()};
+ const loop=t=>{if(!vis)return;const dt=t-last;last=t;if(dt<200){if(!drag)a+=dt*.00016;slow+=dt;if(++n==30){if(slow/n>30&&q>.4){q*=.8;size()}n=slow=0}}paint();requestAnimationFrame(loop)};
+ size();
+ const ro=new ResizeObserver(()=>{size();paint()});ro.observe(hero);
+ hero.style.touchAction='pan-y';hero.style.cursor='grab';
+ hero.onpointerdown=e=>{drag=e.clientX;hero.setPointerCapture(e.pointerId)};
+ hero.onpointermove=e=>{if(drag!==null){a-=(e.clientX-drag)*.006;drag=e.clientX||.1;if(still)paint()}};
+ hero.onpointerup=hero.onpointercancel=()=>{drag=null};
+ if(!still){const io=new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was)requestAnimationFrame(loop)});io.observe(hero);requestAnimationFrame(loop)}
+}
+// Stills: each rendered once in strips, so the page stays responsive
+const cv=document.createElement('canvas'),T=setup(cv,{preserveDrawingBuffer:true,antialias:false});
+if(T)(async()=>{for(const c of document.querySelectorAll('canvas[data-s]')){const w=+c.dataset.w,h=+c.dataset.h,s=+c.dataset.s;
+ cv.width=w*1.5;cv.height=h*1.5;await raf();T.use(s,views[s+(c.dataset.v||'')]);T.gl.enable(T.gl.SCISSOR_TEST);
+ const k=Math.ceil(cv.height/15);for(let y=0;y<cv.height;y+=k){T.gl.scissor(0,y,cv.width,k);T.draw();await raf()}
+ c.width=w;c.height=h;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,w,h);c.classList.add('on')}
+ T.gl.getExtension('WEBGL_lose_context')?.loseContext()})();
+}</script>
+<script>
+// Ray-marched 3D pictures for the learning sections. No libraries.
+// Each scene has map (shape, sets material M), glow (distance to light sources) and lamp (their colour).
+{
+const SC={
+bloch:{page:1,glass:1,foc:3,cam:[0,.75,6],lamp:'vec3(1.,.25,.12)',k:'14.',map:`
+ vec3 dir=vec3(sin(par.x),cos(par.x),0.);
+ float h=clamp(dot(p,dir),0.,1.2),d=length(p-dir*h)-.038;M=21.;
+ float e=length(p-dir*1.24)-.105;if(e<d){d=e;M=21.;}
+ e=length(p)-.075;if(e<d){d=e;M=2.;}
+ float l=length(p.xz);
+ e=min(length(vec2(l-1.4,p.y))-.014,cyl(l,p.y,.009,1.4));e=min(e,length(vec3(p.x,abs(p.y)-1.4,p.z))-.05);if(e<d){d=e;M=1.;}
+ return d*.9;`,glow:'return length(p-vec3(sin(par.x),cos(par.x),0.)*1.24)-.1;'},
+pair:{page:1,foc:4,cam:[0,0,8],lamp:'vec3(.5,.85,1.)',k:'16.',map:`
+ float d=length(vec3(abs(p.x)-2.,p.yz))-1.06;M=par.x>.5?21.:22.;
+ float e=length(vec2(length(vec2(abs(p.x)-2.,p.z))-1.13,p.y+.75))-.035;
+ return d;`,glow:`if(abs(p.x)>1.7)return 9.;float g=9.,s=cos(p.x*1.05);for(int i=0;i<5;i++){float a=float(i)*1.2566+p.x*2.2;g=min(g,length(p.yz-.42*s*vec2(sin(a),cos(a))));}return g;`},
+fridge:{page:1,foc:2.7,cam:[0,1.15,8],tgt:[0,.35,0],off:[-.4,0],map:`
+ p.xz=mat2(.88,-.47,.47,.88)*p.xz;
+ float i=clamp(floor((2.-p.y)/.85+.5),0.,4.),y=p.y-2.+i*.85,R=1.5-i*.24,l=length(p.xz),a=atan(p.z,p.x);
+ float d=cyl(l,y,R,.04)-.012;M=1.;
+ d=min(d,cyl(length(pol(a,l,32.)-vec2(R-.08,0.)),y,.026,.085));
+ float f=(2.-p.y)/.85,s=clamp(floor(f),0.,3.),Q=1.26-s*.24,cut=abs(p.y-.3)-1.7;f-=s;
+ float e=max(length(pol(a,l,6.)-vec2(Q-.17,0.))-.036,cut);
+ e=min(e,cyl(l,p.y-3.4,.3,1.4));
+ e=min(e,max(length(pol(a+.2,l,9.)-vec2(Q*.27,0.))-.022,cut));
+ if(e<d){d=e;M=2.;}
+ float w=.075*sin(f*6.283);
+ e=max(length(pol(a,l,22.)-vec2(Q*.58+w,0.))-.017-.02*smoothstep(.13,.1,abs(f-.5)),cut);
+ if(e<d){d=e;M=3.;}
+ e=min(cyl(l,p.y+1.98,.33,.34)-.02,cyl(l,p.y+1.6,.42,.03)-.01);
+ e=min(e,cyl(l,p.y+2.34,.37,.02)-.01);
+ if(e<d){d=e;M=3.;}
+ return d*.72;`},
+chip:{foc:2.6,cam:[2.1,1.5,2.0],tgt:[.45,0,.1],map:`
+ vec3 q=abs(p);if(q.z>q.x)q=q.zyx;
+ float d=box(p+vec3(0,.12,0),vec3(2.6,.1,2.6))-.02;M=5.;
+ float e=box(p-vec3(0,.05,0),vec3(1.,.06,1.))-.006;if(e<d){d=e;M=6.;}
+ float z=q.z-clamp(floor(q.z/.1+.5),0.,9.)*.1;
+ e=length(vec2(length(vec2(q.x-1.12,p.y-.03))-.19,z))-.009;if(e<d){d=e;M=1.;}
+ return d*.8;`},
+ions:{foc:2.7,cam:[1.7,.35,5.2],lamp:'vec3(.42,.5,1.)',k:'24.',map:`
+ vec2 q=abs(p.yz)-.62;
+ float d=cyl(length(q),p.x,.27,2.1)-.03;M=1.;
+ float e=box(vec3(abs(p.x)-2.35,p.yz),vec3(.1,1.15,1.15))-.04;e=max(e,.2-length(p.yz));if(e<d){d=e;M=2.;}
+ e=cyl(length(p.yz),abs(p.x)-1.55,.05,.75)-.01;if(e<d){d=e;M=2.;}
+ e=p.y+1.35;if(e<d){d=e;M=7.;}
+ return d*.9;`,glow:'float x=p.x-clamp(floor(p.x/.2+.5),-3.,3.)*.2;return length(vec3(x,p.yz))-.03;'},
+atoms:{foc:2.35,cam:[2.6,2.1,4.6],tgt:[0,-.5,0],lamp:'vec3(1.,.3,.2)',k:'27.',map:`
+ float l=length(p.xz),d=cyl(l,p.y+1.35,1.9,.1)-.05;d=max(d,1.62-l);M=2.;
+ float e=length(p+vec3(0,5.35,0))-4.25;e=max(e,l-1.62);if(e<d){d=e;M=23.;}
+ e=p.y+1.6;if(e<d){d=e;M=7.;}
+ return d*.9;`,glow:`vec2 q=p.xz-clamp(floor(p.xz/.44+.5),-3.,3.)*.44;float a=length(vec3(q.x,p.y-.25,q.y))-.05;
+ float b=length(q)+.09+.02*abs(p.y-.25);return p.y>1.?9.:min(a,b);`},
+light:{foc:2.6,cam:[1.9,1.55,2.5],tgt:[.1,0,.1],map:`
+ float d=box(p+vec3(0,.22,0),vec3(3.,.1,2.2))-.02;M=8.;
+ float e=box(p,vec3(1.7,.08,1.05))-.01;if(e<d){d=e;M=24.;}
+ vec3 q=p;q.x-=clamp(floor(q.x/.2+.5),-7.,7.)*.2;q.z=abs(q.z)-.93;
+ e=box(q-vec3(0,.09,0),vec3(.06,.012,.06))-.004;if(e<d){d=e;M=1.;}
+ q=p;q.z-=clamp(floor(q.z/.24+.5),-2.,2.)*.24;q.x=abs(q.x)-2.2;
+ e=cyl(length(q.yz-vec2(.03,0.)),q.x,.045,.48);if(e<d){d=e;M=2.;}
+ return d*.9;`},
+spin:{foc:2.7,cam:[1.7,1.5,3.3],tgt:[0,.05,0],lamp:'vec3(.35,.9,1.)',k:'22.',map:`
+ float d=box(p+vec3(0,.55,0),vec3(1.9,.5,.9))-.015;M=25.;
+ float x=p.x-clamp(floor(p.x/.42+.5),-4.,4.)*.42;
+ float e=box(vec3(x,p.y-.06,p.z+.1),vec3(.085,.07,.78))-.015;if(e<d){d=e;M=1.;}
+ x=p.x-(clamp(floor((p.x-.21)/.42+.5),-4.,3.)*.42+.21);
+ e=box(vec3(x,p.y-.02,p.z+.35),vec3(.07,.03,.5))-.012;if(e<d){d=e;M=2.;}
+ e=p.y+1.1;if(e<d){d=e;M=7.;}
+ return d*.9;`,glow:'float x=p.x-(clamp(floor((p.x-.21)/.42+.5),-4.,3.)*.42+.21);return length(vec3(x,p.y+.2,p.z-.95))-.05;'},
+topo:{foc:2.6,cam:[1.5,1.25,3.6],tgt:[0,.05,0],lamp:'vec3(.72,.5,1.)',k:'8.',map:`
+ float d=box(p+vec3(0,.3,0),vec3(2.4,.12,1.3))-.02;M=8.;
+ vec2 q=abs(vec2(p.y,p.z));float e=max(max(q.x*.866+q.y*.5,q.y)-.15,abs(p.x)-1.45);if(e<d){d=e;M=2.;}
+ e=max(max(max(q.x*.866+q.y*.5,q.y)-.185,abs(p.x)-1.0),-p.y-.02);if(e<d){d=e;M=22.;}
+ vec3 b=vec3(abs(p.x)-.9,p.y+.12,abs(p.z)-.75);e=box(b,vec3(.12,.05,.5))-.015;if(e<d){d=e;M=1.;}
+ return d*.85;`,glow:'return length(vec3(abs(p.x)-1.45,p.yz))-.13;'}};
+const frag=s=>`#version 300 es
+precision highp float;out vec4 o;uniform vec2 res,off;uniform vec3 cam,tgt;uniform float foc;uniform vec4 par;float M;
+float cyl(float l,float y,float r,float h){vec2 d=vec2(l-r,abs(y)-h);return min(max(d.x,d.y),0.)+length(max(d,0.));}
+float box(vec3 p,vec3 b){vec3 d=abs(p)-b;return min(max(d.x,max(d.y,d.z)),0.)+length(max(d,0.));}
+vec2 pol(float a,float l,float n){float k=6.2831853/n;a=mod(a+k*.5,k)-k*.5;return l*vec2(cos(a),sin(a));}
+float map(vec3 p){${s.map}}
+float glow(vec3 p){${s.glow||'return 9.;'}}
+vec3 env(vec3 d){
+ vec3 c=mix(vec3(.02,.025,.03),vec3(.16,.19,.21),smoothstep(-.5,1.,d.y));
+ c+=vec3(1.,.9,.78)*3.2*smoothstep(.74,.92,dot(d,normalize(vec3(-.8,.45,.5))));
+ c+=vec3(.35,.75,.9)*2.2*smoothstep(.2,.06,abs(d.x-.78))*smoothstep(-.7,.3,d.y);
+ c+=vec3(1.,.95,.9)*1.6*smoothstep(.8,.95,d.y);
+ c+=vec3(1.,.5,.3)*.35*smoothstep(-.3,-.95,d.y);return c;}
+vec3 nor(vec3 p){vec2 e=vec2(1,-1)*.0008;return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.55);}
+float guide(vec3 p){float x=p.x*2.2,k=floor(p.z/.36+.5),z=p.z-clamp(k,-2.,2.)*.36;
+ float w=.09-.07*smoothstep(.75,.95,abs(sin(x*1.4+k*1.57)));return abs(abs(z)-w);}
+vec3 base(float m,vec3 p){
+ if(m<1.5)return vec3(1.,.7,.36);if(m<2.5)return vec3(.68,.7,.73);if(m<3.5)return vec3(.95,.52,.34);
+ if(m<5.5){vec2 q=abs(p.xz);if(q.y>q.x)q=q.yx;float t=step(1.12,q.x)*step(q.y,.96)*step(q.x,1.6)*step(.68,abs(fract(q.y/.1)-.5)*2.);return mix(vec3(1.,.7,.36),vec3(.03,.06,.06),1.-step(t,.5));}
+ if(m<6.5){if(p.y<.1)return vec3(.1,.12,.14);
+  vec2 c=mod(p.xz+.2,.4)-.2,b=abs(c);float x=min(max(b.x-.105,b.y-.022),max(b.y-.105,b.x-.022));
+  float g=smoothstep(.016,.011,abs(x-.012)),w=abs(abs(c.y)-.17+.02*sin(p.x*78.));
+  g=max(g,smoothstep(.007,.003,w)*step(b.x,.15));g=max(g,smoothstep(.007,.003,abs(b.x-.19)));
+  vec2 k=step(abs(p.xz),vec2(.96));return mix(vec3(.38,.52,.66),vec3(.02,.03,.045),g*k.x*k.y);}
+ if(m<7.5)return vec3(.09,.1,.11);if(m<8.5)return vec3(.2,.22,.24);
+ if(m<21.5)return vec3(.95,.11,.045);if(m<22.5)return vec3(.9,.46,.13);
+ if(m<23.5)return vec3(.16,.24,.3);if(m<24.5)return vec3(.1,.14,.22);
+ float y=p.y+.05;return y>-.09?vec3(.3,.36,.44):y>-.22?vec3(.12,.3,.42):vec3(.19,.21,.25);}
+float acc;
+float march(vec3 a,vec3 d,int n,float far,bool lit){float t=.01;for(int i=0;i<n;i++){vec3 p=a+d*t;float h=map(p);if(h<.0006*(1.+t))return t;
+ if(lit){float g=max(glow(p),0.);if(g<8.){h=min(h,g*.5+.02);acc+=exp(-g*${s.k||'9.'})*h;}}
+ t+=h;if(t>far)break;}return -1.;}
+void main(){
+ vec2 u=(gl_FragCoord.xy*2.-res)/res.y-off;
+ vec3 f=normalize(tgt-cam),s=normalize(cross(f,vec3(0,1,0))),v=cross(s,f),d=normalize(f*foc+s*u.x+v*u.y);
+ vec3 bg=mix(vec3(.004,.006,.008),vec3(.035,.06,.07),exp(-dot(u,u)*.55)),c=bg;acc=0.;
+ float t=march(cam,d,220,16.,true),a=0.,G=acc;
+ if(t>0.){a=1.;
+  vec3 p=cam+d*t;map(p);float m=M;vec3 n=nor(p),F=base(m,p);
+  float ao=clamp(.25+map(p+n*.06)*6.+map(p+n*.22)*1.9,0.,1.);
+  vec3 rn=normalize(n+(vec3(hash(floor(p.xy*170.)),hash(floor(p.yz*170.)),hash(floor(p.zx*170.)))-.5)*.022),q=reflect(d,rn),e=env(q);
+  float h=march(p+n*.006,q,44,5.,false);
+  if(h>0.){vec3 z=p+q*h;map(z);float k=M;e=base(k,z)*env(reflect(q,nor(z)))*.6;}
+  float fr=pow(1.-max(dot(n,-d),0.),5.),df=max(dot(n,normalize(vec3(-.7,.6,.5))),0.);
+  if(m>6.5&&m<7.5)e*=.12;
+  if(m>20.)c=F*(.1+.95*df)*mix(ao,1.,.3)+e*(.07+.6*fr);
+  else c=e*mix(F,vec3(1),fr*.7)*mix(ao,1.,.15)+F*ao*(.05+.22*df);
+  if(m>23.5&&m<24.5&&p.y>.08&&abs(p.x)<1.68&&abs(p.z)<.86){float w=guide(p);c+=vec3(1.,.36,.2)*(smoothstep(.012,.004,w)*2.4+exp(-w*38.)*.3);}
+  float L=glow(p);if(L<8.)c+=${s.lamp||'vec3(0)'}*F*${s.glass?'.15':'.7'}/(1.+L*L*30.);
+  ${s.page?'':'c=mix(c,bg,smoothstep(5.,13.,t));'}
+ }
+ ${s.glass?`float b=dot(cam,d),q=b*b-dot(cam,cam)+1.4*1.4;
+ if(q>0.){float r=sqrt(q);vec3 n=(cam+d*(-b-r))/1.4,m=(cam+d*(-b+r))/1.4;float fr=.014+.9*pow(1.-max(dot(n,-d),0.),4.);
+  float g=0.;for(int i=0;i<2;i++){vec3 k=i==0?n:m;float y=k.y*4.,az=atan(k.z,k.x)*1.90986;
+   float w=min(abs(fract(y+.5)-.5)/fwidth(y),abs(fract(az+.5)-.5)/max(fwidth(az),.001));g+=smoothstep(1.6,.4,w)*(i==0?.13:.05);}
+  c=mix(c,vec3(.035,.085,.11),.3)+env(reflect(d,n))*fr*.8+env(reflect(d,-m))*.004+vec3(.5,.75,.85)*g;a=1.;}
+ if(q<=0.)a=max(a,0.);`:''}
+ vec3 gl=${s.lamp||'vec3(0)'}*G*${s.page?'3.2':'5.'};gl+=vec3(1)*max(G-.16,0.)*${s.glass?'0.':'4.'};
+ c+=gl;c*=1.15;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(.4545));
+ ${s.page?'vec3 pg=vec3(7,9,11)/255.;vec3 hz=pg+vec3(.05,.085,.1)*exp(-dot(u,u)*2.6)*smoothstep(1.,.6,max(abs(u.y),abs(gl_FragCoord.x/res.x*2.-1.)));if(a<.5)c=hz+pow(clamp(gl*.6,0.,1.),vec3(.7));':''}
+ ${s.page?'if(a>.5)':''}c+=(hash(gl_FragCoord.xy)-.5)*.012;o=vec4(c,1);}`;
+const cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+const P={};
+const prog=n=>{if(P[n])return P[n];const p=gl.createProgram();
+ for(const [k,src] of [[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}'],[gl.FRAGMENT_SHADER,frag(SC[n])]]){const h=gl.createShader(k);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(n,gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+ gl.linkProgram(p);return P[n]=p};
+// Draw one scene into a 2D canvas; ss = supersampling
+const render=(c,n,par=0,ss=2)=>{const s=SC[n],p=prog(n),L=k=>gl.getUniformLocation(p,k),w=c.width,h=c.height;
+ cv.width=w*ss;cv.height=h*ss;gl.useProgram(p);gl.viewport(0,0,cv.width,cv.height);
+ gl.uniform2f(L('res'),cv.width,cv.height);gl.uniform2f(L('off'),...(s.off||[0,0]));gl.uniform3f(L('cam'),...s.cam);gl.uniform3f(L('tgt'),...(s.tgt||[0,0,0]));gl.uniform1f(L('foc'),s.foc);gl.uniform4f(L('par'),par,0,0,0);
+ gl.drawArrays(gl.TRIANGLES,0,3);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,w,h);c.classList.add('on')};
+window.qscene=gl?{render,SC}:null;
+}
+</script>
+<script>
+// Learning sections: basics go before the circuit demo, the guide goes after it.
+{const $=id=>document.getElementById(id);
+$('demo').insertAdjacentHTML('beforebegin',`<section class="band" id="basics"><div class="in"><h2>Quantum computing, from zero</h2><p class="soft">Three ideas explain most of it. Move the sliders and press the buttons to see each one work.</p>
+<div class="two lesson"><div class="stage globe"><canvas id="globe3" width="720" height="720" aria-hidden="true"></canvas><svg id="globe" viewBox="0 0 400 400" role="img" aria-label="A qubit drawn as an arrow inside a sphere, with 0 at the top and 1 at the bottom"></svg></div>
+<div><h3>A qubit can be a mix of 0 and 1</h3><p class="soft">An ordinary bit is a switch: 0 or 1. A qubit is more like an arrow that can point anywhere between them. This is superposition. Measure it, though, and you only ever get 0 or 1. The arrow sets the chances.</p>
+<label for="tilt">Tilt the arrow</label><input type="range" id="tilt" min="0" max="180" value="90"><p id="odds"></p>
+<div class="dots" id="dots" role="img" aria-label="Results of 100 measurements"></div><p class="soft" id="count" aria-live="polite"></p><p style="margin-top:16px"><button id="shoot">Measure 100 times</button></p></div></div>
+<div class="two pair"><div><svg id="waves" viewBox="0 0 560 300" role="img" aria-label="Two waves and their sum"></svg><h3>Possibilities can cancel out</h3><p class="soft">Each possible answer behaves like a wave. In step, waves grow. Out of step, they vanish. This is interference, and quantum programs use it to cancel wrong answers and strengthen right ones.</p>
+<label for="shift">Shift the second wave</label><input type="range" id="shift" min="0" max="180" value="50"><output id="sum" for="shift"></output></div>
+<div><div class="stage"><canvas id="link3" width="1120" height="600" aria-hidden="true"></canvas><svg id="link" viewBox="0 0 560 300" role="img" aria-label="Two linked qubits"></svg></div><h3>Two qubits can share one state</h3><p class="soft">Entangled qubits cannot be described separately. In this pair, each result on its own is random, yet the two always match. It cannot be used to send a message faster than light.</p>
+<output id="tally" aria-live="polite"></output><button id="both">Measure the pair</button></div></div>
+<div class="use"><h3>Where it could matter</h3><p class="soft">A quantum computer does not try every answer and hand you the best one. It helps only where interference can bring out the answer.</p>
+<div class="steps"><div><h3>Molecules</h3><p>The most natural fit. Molecules follow quantum rules, so simulating them could help with medicines and batteries.</p></div><div><h3>Encryption</h3><p>Shor's algorithm could break RSA, but it needs a far larger, error-corrected machine.</p></div><div><h3>Search</h3><p>Grover's algorithm gives a real but limited gain: about 1,000 steps in place of 1,000,000.</p></div><div><h3>Planning and AI</h3><p>Still open research. A large practical advantage has not been shown.</p></div></div>
+<p style="margin-top:36px">The main obstacle is noise. Qubits lose their state quickly, so one dependable qubit may need many physical ones working together.</p></div></div></section>
+`);
+$('demo').insertAdjacentHTML('afterend',`<section class="band" id="machines"><div class="in"><h2>Inside a quantum computer</h2>
+<div class="two" style="margin-top:40px"><div><h3>A superconducting machine is mostly a fridge</h3><p class="soft">The gold structure at the top of this page is a cooling system. Each level is colder than the one above, and the chip sits at the bottom, colder than outer space. Cold keeps heat from disturbing the qubits.</p>
+<ol class="flow"><li>An ordinary computer turns your program into a list of timed pulses.</li><li>Fast electronics, often FPGAs, play those pulses with nanosecond timing.</li><li>Cables carry them down while filters remove noise.</li><li>Each pulse turns a qubit's state. That is a gate.</li><li>A faint signal returns, is amplified, and is read as 0 or 1.</li><li>The whole run repeats, often thousands of times, to build up statistics.</li></ol></div><div class="fridge"><canvas id="fridge3" width="900" height="1000" role="img" aria-label="Render of a dilution refrigerator with gold plates that get smaller and colder toward the bottom"></canvas><div style="top:3.3%;left:34.6%"><hr style="flex:1"><p><b>Room temperature</b>Control electronics</p></div><div style="top:21.9%;left:57.3%"><hr style="flex:1"><p><b>About 50 K</b>Heat shield</p></div><div style="top:36.5%;left:52.5%"><hr style="flex:1"><p><b>About 4 K</b>Cold amplifiers</p></div><div style="top:50.8%;left:47.8%"><hr style="flex:1"><p><b>About 1 K</b>More filtering</p></div><div style="top:64.9%;left:43.2%"><hr style="flex:1"><p><b>About 0.1 K</b>Last attenuators</p></div><div style="top:78.6%;left:38.6%"><hr style="flex:1"><p><b>About 0.01 K</b>Coldest plate</p></div><div style="top:88.9%;left:35.1%"><hr style="flex:1"><p><b>Sample can</b>The quantum chip</p></div></div></div>
+<h3 class="gap">Six ways to build a qubit</h3><p class="soft">No approach has won yet. Each trades speed, accuracy and ease of scaling.</p><div class="kinds"><article><div class="shot"><canvas data-q="chip" width="960" height="600" role="img" aria-label="Render of a superconducting chip with wire bonds"></canvas></div><h4>Superconducting circuits</h4><p>Tiny circuits with no electrical resistance, driven by microwaves.</p><p><b>Good:</b> Very fast gates, made with chip-style methods.</p><p><b>Hard:</b> Needs extreme cold. States fade quickly.</p></article><article><div class="shot"><canvas data-q="ions" width="960" height="600" role="img" aria-label="Render of a row of glowing ions between four gold rods"></canvas></div><h4>Trapped ions</h4><p>Charged atoms held in a vacuum by electric fields, usually controlled by lasers.</p><p><b>Good:</b> Very accurate, with long-lived states.</p><p><b>Hard:</b> Slower gates. Large systems are hard to control.</p></article><article><div class="shot"><canvas data-q="atoms" width="960" height="600" role="img" aria-label="Render of a grid of atoms held by laser beams above a lens"></canvas></div><h4>Neutral atoms</h4><p>Uncharged atoms held in place by focused laser beams.</p><p><b>Good:</b> Large arrays that can be rearranged.</p><p><b>Hard:</b> Slower cycles, and atoms can be lost.</p></article><article><div class="shot"><canvas data-q="light" width="960" height="600" role="img" aria-label="Render of a optical chip with glowing light paths"></canvas></div><h4>Photons</h4><p>Single particles of light travelling through optical chips.</p><p><b>Good:</b> Suits networking, and light barely disturbs itself.</p><p><b>Hard:</b> Photons get lost, and two-photon gates are difficult.</p></article><article><div class="shot"><canvas data-q="spin" width="960" height="600" role="img" aria-label="Render of a silicon block with metal gates over glowing electrons"></canvas></div><h4>Silicon spins</h4><p>The spin of single electrons in silicon.</p><p><b>Good:</b> Very small, and could draw on chip factories.</p><p><b>Hard:</b> Needs cold and very uniform devices.</p></article><article><div class="shot"><canvas data-q="topo" width="960" height="600" role="img" aria-label="Render of a nanowire with glowing ends"></canvas></div><h4>Topological</h4><p>Information spread across special states of matter.</p><p><b>Good:</b> Could resist errors by design.</p><p><b>Hard:</b> Early research. Evidence is still debated.</p></article></div><p class="note">Computer-generated illustrations, simplified and not to scale.</p></div></section>
+<section class="band light" id="programs"><div class="in"><h2>How you program one</h2><p class="soft">A program is a circuit: gates applied to qubits in order, then a measurement.</p>
+<div class="two" style="margin-top:40px"><div><h3>The main gates</h3><div class="rows slim"><div><h4>X</h4><p>Flips 0 and 1.</p></div>
+<div><h4>H</h4><p>Makes an equal mix. Used twice, it returns the start.</p></div>
+<div><h4>Z</h4><p>Flips the sign of the 1 part. Invisible alone, vital for interference.</p></div>
+<div><h4>S and T</h4><p>Smaller turns of the same kind as Z.</p></div>
+<div><h4>Rx, Ry, Rz</h4><p>Turn the arrow by any angle you choose.</p></div>
+<div><h4>CNOT</h4><p>Flips the second qubit if the first is 1. Can create entanglement.</p></div>
+<div><h4>SWAP</h4><p>Exchanges two qubits.</p></div>
+<div><h4>Toffoli</h4><p>Flips a third qubit if the first two are both 1.</p></div>
+</div></div>
+<div><h3>An entangled pair in Python</h3><p class="soft">This uses Qiskit, a free toolkit from IBM, and runs on a normal laptop. Install it with <code>pip install qiskit</code>.</p><button id="copy">Copy code</button><pre id="code">from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+qc = QuantumCircuit(2)
+qc.h(0)        # superposition
+qc.cx(0, 1)    # entangle
+qc.measure_all()
+
+job = StatevectorSampler().run([qc], shots=1000)
+print(job.result()[0].data.meas.get_counts())</pre><p class="soft">Expect about half 00 and half 11. Other toolkits include Cirq and PennyLane.</p></div></div>
+<h3 class="gap">Algorithms worth knowing</h3><div class="rows "><div><h4>Deutsch-Jozsa (1992)</h4><p>Tells a constant function from a balanced one with one question. A teaching example, not a practical tool.</p></div>
+<div><h4>Shor (1994)</h4><p>Finds the factors of large numbers far faster than any known ordinary method. Threatens RSA.</p></div>
+<div><h4>Grover (1996)</h4><p>Searches N options in about √N steps.</p></div>
+<div><h4>Phase estimation</h4><p>Reads out energies and other hidden quantities. A building block of many larger algorithms.</p></div>
+<div><h4>HHL (2009)</h4><p>Solves some systems of linear equations quickly, under strict conditions on input and output.</p></div>
+<div><h4>VQE (2014)</h4><p>Shares work with an ordinary computer to estimate the energy of a molecule.</p></div>
+<div><h4>QAOA (2014)</h4><p>Looks for good answers to scheduling and routing problems. Its advantage is unproven.</p></div>
+</div></div></section>
+<section class="band" id="errors"><div class="in"><h2>The hard part is errors</h2><p class="soft">Heat, stray signals and imperfect pulses all disturb qubits. Measuring to check for damage would destroy the state, and an unknown quantum state cannot be copied, so ordinary backups do not work.</p>
+<div class="two" style="margin-top:44px"><div><h3>Many weak qubits make one strong one</h3><p class="soft">Error correction spreads one logical qubit over many physical qubits. Helper qubits reveal where an error happened without revealing the stored state. This only works if the parts are already good enough, a limit called the threshold.</p>
+<p style="margin-top:16px">In 2024 Google reported passing that limit on its 105-qubit Willow chip: each larger grid cut the error rate roughly in half.</p></div>
+<div><div class="patches"><div><svg viewBox="0 0 98 98" aria-hidden="true"><defs><radialGradient id="b3" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffe9c9"/><stop offset=".35" stop-color="#e3a75c"/><stop offset="1" stop-color="#4a2c10"/></radialGradient></defs><g fill="url(#b3)"><circle cx="7" cy="7" r="5"/><circle cx="21" cy="7" r="5"/><circle cx="35" cy="7" r="5"/><circle cx="7" cy="21" r="5"/><circle cx="21" cy="21" r="5"/><circle cx="35" cy="21" r="5"/><circle cx="7" cy="35" r="5"/><circle cx="21" cy="35" r="5"/><circle cx="35" cy="35" r="5"/></g></svg><b>3 × 3 grid</b><div class="err"><i style="width:100%"></i></div></div><div><svg viewBox="0 0 98 98" aria-hidden="true"><defs><radialGradient id="b5" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffe9c9"/><stop offset=".35" stop-color="#e3a75c"/><stop offset="1" stop-color="#4a2c10"/></radialGradient></defs><g fill="url(#b5)"><circle cx="7" cy="7" r="5"/><circle cx="21" cy="7" r="5"/><circle cx="35" cy="7" r="5"/><circle cx="49" cy="7" r="5"/><circle cx="63" cy="7" r="5"/><circle cx="7" cy="21" r="5"/><circle cx="21" cy="21" r="5"/><circle cx="35" cy="21" r="5"/><circle cx="49" cy="21" r="5"/><circle cx="63" cy="21" r="5"/><circle cx="7" cy="35" r="5"/><circle cx="21" cy="35" r="5"/><circle cx="35" cy="35" r="5"/><circle cx="49" cy="35" r="5"/><circle cx="63" cy="35" r="5"/><circle cx="7" cy="49" r="5"/><circle cx="21" cy="49" r="5"/><circle cx="35" cy="49" r="5"/><circle cx="49" cy="49" r="5"/><circle cx="63" cy="49" r="5"/><circle cx="7" cy="63" r="5"/><circle cx="21" cy="63" r="5"/><circle cx="35" cy="63" r="5"/><circle cx="49" cy="63" r="5"/><circle cx="63" cy="63" r="5"/></g></svg><b>5 × 5 grid</b><div class="err"><i style="width:50%"></i></div></div><div><svg viewBox="0 0 98 98" aria-hidden="true"><defs><radialGradient id="b7" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffe9c9"/><stop offset=".35" stop-color="#e3a75c"/><stop offset="1" stop-color="#4a2c10"/></radialGradient></defs><g fill="url(#b7)"><circle cx="7" cy="7" r="5"/><circle cx="21" cy="7" r="5"/><circle cx="35" cy="7" r="5"/><circle cx="49" cy="7" r="5"/><circle cx="63" cy="7" r="5"/><circle cx="77" cy="7" r="5"/><circle cx="91" cy="7" r="5"/><circle cx="7" cy="21" r="5"/><circle cx="21" cy="21" r="5"/><circle cx="35" cy="21" r="5"/><circle cx="49" cy="21" r="5"/><circle cx="63" cy="21" r="5"/><circle cx="77" cy="21" r="5"/><circle cx="91" cy="21" r="5"/><circle cx="7" cy="35" r="5"/><circle cx="21" cy="35" r="5"/><circle cx="35" cy="35" r="5"/><circle cx="49" cy="35" r="5"/><circle cx="63" cy="35" r="5"/><circle cx="77" cy="35" r="5"/><circle cx="91" cy="35" r="5"/><circle cx="7" cy="49" r="5"/><circle cx="21" cy="49" r="5"/><circle cx="35" cy="49" r="5"/><circle cx="49" cy="49" r="5"/><circle cx="63" cy="49" r="5"/><circle cx="77" cy="49" r="5"/><circle cx="91" cy="49" r="5"/><circle cx="7" cy="63" r="5"/><circle cx="21" cy="63" r="5"/><circle cx="35" cy="63" r="5"/><circle cx="49" cy="63" r="5"/><circle cx="63" cy="63" r="5"/><circle cx="77" cy="63" r="5"/><circle cx="91" cy="63" r="5"/><circle cx="7" cy="77" r="5"/><circle cx="21" cy="77" r="5"/><circle cx="35" cy="77" r="5"/><circle cx="49" cy="77" r="5"/><circle cx="63" cy="77" r="5"/><circle cx="77" cy="77" r="5"/><circle cx="91" cy="77" r="5"/><circle cx="7" cy="91" r="5"/><circle cx="21" cy="91" r="5"/><circle cx="35" cy="91" r="5"/><circle cx="49" cy="91" r="5"/><circle cx="63" cy="91" r="5"/><circle cx="77" cy="91" r="5"/><circle cx="91" cy="91" r="5"/></g></svg><b>7 × 7 grid</b><div class="err"><i style="width:25%"></i></div></div></div><p class="note">Bars show relative error rate, rounded from Google's description.</p></div></div>
+<h3 class="gap">Terms engineers use</h3><div class="rows "><div><h4>T1</h4><p>How long a qubit holds a 1 before it falls to 0.</p></div>
+<div><h4>T2</h4><p>How long the timing between its 0 and 1 parts survives.</p></div>
+<div><h4>Fidelity</h4><p>How close a real gate comes to the perfect one.</p></div>
+<div><h4>Error mitigation</h4><p>Statistical clean-up after a run. Useful now, but it does not scale like correction.</p></div>
+<div><h4>Surface code</h4><p>A widely used correction scheme that needs only neighbouring qubits to interact.</p></div>
+</div>
+<h3 class="gap" id="security">What it means for security</h3><div class="two"><p class="soft">Today's machines cannot break RSA. A 2025 estimate by Craig Gidney of Google put the need at under a million noisy qubits running for less than a week, down from 20 million in a 2019 estimate. Data copied today could be decrypted later, which is why the change has started early.</p>
+<p class="soft">Replacements already exist and run on ordinary computers. In August 2024 the US standards body NIST approved three: FIPS 203 for exchanging keys, and FIPS 204 and 205 for digital signatures. Symmetric encryption such as AES-256 is much less affected.</p></div></div></section>
+<section class="band light" id="history"><div class="in"><h2>How we got here</h2><ol class="time"><li><b>1981</b><p>Richard Feynman argues that simulating nature calls for quantum machines.</p></li><li><b>1985</b><p>David Deutsch describes a universal quantum computer.</p></li><li><b>1994</b><p>Peter Shor publishes his factoring algorithm.</p></li><li><b>1995</b><p>Shor presents the first quantum error-correcting code.</p></li><li><b>2001</b><p>A seven-qubit experiment factors 15.</p></li><li><b>2016</b><p>IBM puts a five-qubit machine online for anyone to use.</p></li><li><b>2019</b><p>Google claims its 53-qubit chip beats supercomputers at one narrow task. IBM disputes the size of the gap.</p></li><li><b>2023</b><p>India approves its National Quantum Mission.</p></li><li><b>2024</b><p>NIST approves quantum-safe standards. Google reports errors falling as its grids grow.</p></li><li><b>2025</b><p>John Clarke, Michel Devoret and John Martinis win the Nobel Prize in Physics for quantum effects in electric circuits.</p></li></ol>
+<p style="margin-top:36px"><b>Where things stand:</b> machines are real and improving, but they are mainly research tools. Several groups claim an advantage over ordinary computers on particular tasks. How far those claims hold, and how useful the tasks are, is still debated.</p></div></section>
+<section class="band" id="glossary"><div class="in"><h2>Myths, words and next steps</h2><div class="two" style="margin-top:40px"><div><h3>Common myths</h3><div class="rows one"><div><h4>It tries every answer at once</h4><p>A measurement returns only one result. Interference has to make the right one likely.</p></div>
+<div><h4>It is a faster computer</h4><p>It is slower for everyday work and useful only for certain problems.</p></div>
+<div><h4>More qubits is always better</h4><p>Quality matters as much. Noisy qubits add errors faster than answers.</p></div>
+<div><h4>It has already broken encryption</h4><p>No public machine is close to breaking RSA-2048.</p></div>
+</div></div><div><h3>A path for learning</h3><ol class="flow"><li>Vectors, matrices and complex numbers.</li><li>One qubit: states, gates and measurement.</li><li>Two qubits: CNOT and entanglement.</li><li>Build circuits in Qiskit and run them on a simulator.</li><li>Work through Deutsch-Jozsa, then Grover, then Shor.</li><li>Study noise and error correction.</li><li>Pick a direction: hardware, control electronics, software or algorithms.</li></ol></div></div>
+<h3 class="gap">Glossary</h3><dl><div><dt>Amplitude</dt><dd>A number attached to each possible result. Its squared size gives the probability.</dd></div><div><dt>Ancilla</dt><dd>A helper qubit, often used to detect errors.</dd></div><div><dt>Bloch sphere</dt><dd>The arrow-in-a-ball picture of one qubit.</dd></div><div><dt>Circuit depth</dt><dd>The number of gate layers that must run one after another.</dd></div><div><dt>Coherence</dt><dd>How well a qubit keeps its quantum state.</dd></div><div><dt>Decoherence</dt><dd>Loss of that state through contact with the surroundings.</dd></div><div><dt>Josephson junction</dt><dd>A thin barrier between superconductors, at the heart of superconducting qubits.</dd></div><div><dt>Logical qubit</dt><dd>One protected qubit built from many physical ones.</dd></div><div><dt>NISQ</dt><dd>Today's style of machine: noisy and of intermediate scale.</dd></div><div><dt>Phase</dt><dd>The angle of an amplitude. It decides whether waves add or cancel.</dd></div><div><dt>Physical qubit</dt><dd>One actual hardware qubit.</dd></div><div><dt>QPU</dt><dd>Quantum processing unit, the quantum chip.</dd></div><div><dt>Shot</dt><dd>One run of a circuit, ending in a measurement.</dd></div><div><dt>Transpiling</dt><dd>Rewriting a circuit to suit a particular machine.</dd></div></dl><h3 class="gap">Sources for recent claims</h3><p class="links"><a href="https://blog.google/technology/research/google-willow-quantum-chip/">Google on Willow</a><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST on its three standards</a><a href="https://arxiv.org/abs/2505.15917">Gidney on factoring RSA-2048</a><a href="https://www.nobelprize.org/prizes/physics/2025/summary/">Nobel Prize in Physics 2025</a><a href="https://arxiv.org/abs/2603.09901">Has quantum advantage been achieved?</a></p></div></section>`);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the code to copy it'}};
+// Basics: three small interactive lessons
+{const Q=window.qscene,wait={};
+// One draw per frame per picture, however fast the slider moves
+const later=(k,f)=>{if(!wait[k])requestAnimationFrame(()=>{const g=wait[k];delete wait[k];g()});wait[k]=f};
+const tilt=$('tilt'),shift=$('shift');let seen=[],pairs=[];
+const chance=()=>Math.sin(tilt.value*Math.PI/360)**2;
+const shoot=()=>{const p=chance();seen=Array.from({length:100},()=>Math.random()<p?1:0).sort();const k=seen.filter(Boolean).length;
+$('dots').innerHTML=seen.map(b=>`<i${b?' class="k"':''}></i>`).join('');$('count').textContent=`Measured 100 times: ${100-k} gave 0 (gold), ${k} gave 1 (coral).`};
+const globe=()=>{const t=tilt.value*Math.PI/180,x=200+140*Math.sin(t),y=200-140*Math.cos(t),p=Math.round(chance()*100);
+const no='<g fill="#f4f5f3" font-size="28" font-weight="700" text-anchor="middle"><text x="200" y="36">0</text><text x="200" y="384">1</text></g>';
+if(Q){$('globe').innerHTML=no;later('globe',()=>Q.render($('globe3'),'bloch',t,1.5))}else $('globe').innerHTML=`<defs><radialGradient id="ball" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#3d5963"/><stop offset=".55" stop-color="#18262c"/><stop offset="1" stop-color="#0b1114"/></radialGradient></defs><circle cx="200" cy="200" r="140" fill="url(#ball)" stroke="#5d757e"/><g fill="none" stroke="#5d757e"><path d="M60 200a140 38 0 0 0 280 0"/><path d="M60 200a140 38 0 0 1 280 0" stroke-dasharray="4 6"/><path d="M200 60V340" stroke-dasharray="4 6"/></g><path d="M200 200L${x} ${y}" stroke="#ff6a4d" stroke-width="7" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="14" fill="#ff6a4d"/><circle cx="200" cy="200" r="6" fill="#f4f5f3"/><g fill="#f4f5f3" font-size="28" font-weight="700" text-anchor="middle"><text x="200" y="36">0</text><text x="200" y="384">1</text></g>`;
+$('odds').textContent=`Chance of 0: ${100-p}%. Chance of 1: ${p}%.`};
+const waves=()=>{const f=shift.value*Math.PI/180,line=(mid,fn)=>'M'+Array.from({length:113},(_,i)=>`${i*5} ${(mid-fn(i*5*Math.PI/93)).toFixed(1)}`).join('L');
+$('waves').innerHTML=`<g fill="none" stroke-linecap="round"><path d="${line(60,x=>32*Math.sin(x))}" stroke="#e3b06f" stroke-width="4"/><path d="${line(60,x=>32*Math.sin(x+f))}" stroke="#8fb3c0" stroke-width="4"/><path d="M0 210H560" stroke="#2a3033" stroke-width="2"/><path d="${line(210,x=>32*(Math.sin(x)+Math.sin(x+f)))}" stroke="#8c2a17" stroke-width="13"/><path d="${line(210,x=>32*(Math.sin(x)+Math.sin(x+f)))}" stroke="#ff6a4d" stroke-width="9"/><path transform="translate(-1 -2.5)" d="${line(210,x=>32*(Math.sin(x)+Math.sin(x+f)))}" stroke="#ffc9b8" stroke-width="2"/></g>`;
+const h=Math.round(Math.abs(Math.cos(f/2))*100);$('sum').textContent=h==0?'The waves cancel completely.':h==100?'Fully in step: the combined wave is at its tallest.':`The combined wave is at ${h}% of its full height.`};
+const link=()=>{const b=pairs.at(-1),c=b?'#ff6a4d':'#e3b06f',n=pairs.filter(Boolean).length;
+if(Q)later('link',()=>Q.render($('link3'),'pair',b,1.5));
+$('link').innerHTML=`${Q?'':`<g fill="none" stroke="#8fb3c0" stroke-width="3">${[-60,-30,0,30,60].map(k=>`<path d="M130 150Q280 ${150+k*2} 430 150" opacity="${1-Math.abs(k)/90}"/>`).join('')}</g>`}${[130,430].map((x,i)=>`${Q?'':`<circle cx="${x}" cy="150" r="82" fill="${c}"/>`}<text x="${x}" y="174" text-anchor="middle" font-size="68" font-weight="700" fill="#07090b">${b}</text><text x="${x}" y="272" text-anchor="middle" font-size="20" fill="#b4bbbd">Qubit ${'AB'[i]}</text>`).join('')}`;
+$('tally').textContent=`${pairs.length} measured: 00 came up ${pairs.length-n}, 11 came up ${n}, mismatches 0.`};
+const measure=()=>{pairs.push(Math.random()<.5?0:1);link()};
+tilt.oninput=()=>{globe();shoot()};shift.oninput=waves;$('shoot').onclick=shoot;$('both').onclick=measure;
+const start=d=>{if(d?.ops){window.qdemo?.set(d.ops);tilt.value=d.tilt;shift.value=d.shift;pairs=d.pairs}globe();shoot();waves();pairs.length?link():measure()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ops:window.qdemo?.get(),tilt:tilt.value,shift:shift.value,pairs}));
+hot?.ready?hot.ready(start):start(hot?.data)
+// Still pictures render once, one at a time, shortly before they scroll into view
+if(Q){const queue=[];let busy=false;const next=()=>{const c=queue.shift();if(!c){busy=false;return}busy=true;requestAnimationFrame(()=>{Q.render(c,c.dataset.q||'fridge',0,1.5);setTimeout(next,60)})};
+const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){near.unobserve(e.target);queue.push(e.target)}if(!busy)next()},{rootMargin:'900px'});
+for(const c of document.querySelectorAll('canvas[data-q],#fridge3'))near.observe(c)}}
+if(location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>
